@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Project</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            text-align: center;
+            background-color: #fafafa;
+        }
+        .gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .thumb {
+            width: 150px;
+            height: 100px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: none;
+            object-fit: cover;
+        }
+        #overlay {
+            display: none;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        #overlay img {
+            max-width: 70%;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="gallery">
+        <img class="thumb" src="https://s8.stc.all.kpcdn.net/putevoditel/serialy/wp-content/uploads/2021/03/2-16.jpg" alt="Image 1">
+        <img class="thumb" src="https://m.media-amazon.com/images/M/MV5BMTY4NTgwOTk1NV5BMl5BanBnXkFtZTgwNzI5MDIyMzE@._V1_SY400_CR101" alt="Image 2">
+        <img class="thumb" src="https://m.media-amazon.com/images/M/MV5BYjNkYjUxZGYtMThiYS00ZTAwLTgwOWYtODRiMjMwYzYxMTIwXkEyXkFqcGc@._V1_.jpg" alt="Image 3">
+        <img class="thumb" src="https://i.pinimg.com/originals/8d/3c/ac/8d3cac332369ac5c834c10cfe2f8c5db.jpg" alt="Image 4">
+        <img class="thumb" src="https://m.media-amazon.com/images/M/MV5BMDM0ZTBlNDItNTE5OC00ZmY5LThjYWMtNmRlY2Y1ZTQ5Y2QyXkEyXkFqcGc@._V1_.jpg" alt="Image 5">
+    </div>
+
+    <div id="overlay">
+        <img id="largeImage" src="">
+    </div>
+    
+    <script>
+        $(".thumb").each(function() {
+            $(this).fadeIn(1500);
+        });
+
+        $(".thumb").click(function() {
+            let src = $(this).attr("src");
+            $("#largeImage").attr("src", src);
+            $("#overlay").fadeIn(1500);
+        });
+
+        $("#overlay").click(function(e) {
+            if (e.target.id === "overlay") {
+                $(this).fadeOut(400);
+            }
+        });
+    </script>
+</body>
+</html>

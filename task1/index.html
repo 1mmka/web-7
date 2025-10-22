@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started with jQuery</title>
+    <style>
+        .highlight {
+            color: blue;
+            font-weight: bold;
+            background-color: yellowgreen;
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h1 id="title">Hello it is header number one</h1>
+    <p class="message">this is paragraph</p>
+    <div class="highlight">simple highlighted div</div>
+
+    <script>
+        // Task 0. Setup
+        $(document).ready(function() {
+            console.log("jQuery is ready!");
+            // Task 1
+            $("#title").text("Hello jQuery! (header content changed)");
+            $(".message").html("<b>This is jQuery message</b>");
+            $("div").css({
+                "background-color": "lightblue",
+                "font-weight": "normal",
+                "color": "darkred"
+            });
+        });
+    </script>
+</body>
+</html>

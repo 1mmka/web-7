@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Effects</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        img {
+            display: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!--Task 2-->
+    <p id="text">show or hide this paragraph using jQuery.</p>
+    <button id="hideBtn">hide</button>
+    <button id="showBtn">show</button>
+    <button id="toggleBtn">toggle</button>
+
+    <hr>
+
+    <!--Task 3-->
+    <img id="image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxkmlCppkhWZsG2xhQbBnlXWkDgNnQ2sDxWA&s" alt="panda" width="500px" height="500px">
+    <br>
+    <button id="fadeInBtn">fade in</button>
+    <button id="fadeOutBtn">fade out</button>
+    <button id="fadeToggleBtn">fade toggle</button>
+
+    <hr>
+
+    <!--Task 4-->
+    <button id="slideDownBtn">slide down</button>
+    <button id="slideUpBtn">slide up</button>
+    <button id="slideToggleBtn">slide toggle</button>
+
+    <div class="panel">
+        <p>panel controlled by slides</p>
+    </div>
+    <script>
+        // Task 2
+        $("#hideBtn").click(function() {
+            $("#text").hide();
+        });
+        $("#showBtn").click(function() {
+            $("#text").show();
+        });
+        $("#toggleBtn").click(function() {
+            $("#text").toggle();
+        });
+
+        // Task 3
+        $("#fadeInBtn").click(function() {
+            $("#image").fadeIn();
+        });
+        $("#fadeOutBtn").click(function() {
+            $("#image").fadeOut();
+        });
+        $("#fadeToggleBtn").click(function() {
+            $("#image").fadeToggle();
+        });
+
+        // Task 4
+        $("#slideDownBtn").click(function() {
+            $(".panel").slideDown();
+        });
+        $("#slideUpBtn").click(function() {
+            $(".panel").slideUp();
+        });
+        $("#slideToggleBtn").click(function() {
+            $(".panel").slideToggle();
+        });
+    </script>
+</body>
+</html>

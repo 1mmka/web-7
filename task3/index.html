@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation with jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            background-color: #007bff;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+        ul {
+            padding-left: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!--Task 5-->
+    <ul id="itemList">
+        <li>first element</li>
+        <li>second element</li>
+    </ul>
+    <button id="addItemBtn">add item</button>
+    <button id="prependItemBtn">prepend item</button>
+    <button id="removeItemBtn">remove last item</button>
+
+    <hr>
+
+    <!--Task 6-->
+    <img id="image" src="https://i.pinimg.com/564x/98/a3/c6/98a3c6f5c2ced77e791bdf5c64e5b32c.jpg" alt="scofield" width="200px">
+    <br>
+    <button id="changeImgBtn">change image</button>
+    <br><br>
+    <a id="link" href="https://lms.astanait.edu.kz/login/index.php" target="_blank">Visit Moodle</a>
+    <br>
+    <button id="changeLinkBtn">change link</button>
+
+    <hr>
+
+    <!--Task 7-->
+    <form id="userInfoForm">
+        <label>Name:</label><br>
+        <input type="text" id="nameInput" placeholder="Enter your name"><br>
+        <label>Email:</label><br>
+        <input type="email" id="emailInput" placeholder="Enter your email"><br>
+    </form>
+
+    <h3>Live Preview:</h3>
+    <p><b>Name:</b> <span id="displayName"></span></p>
+    <p><b>Email:</b> <span id="displayEmail"></span></p>
+
+
+    <script>
+        // Task 5
+        $("#addItemBtn").click(function() {
+            $("#itemList").append("<li>new item added at the end</li>");
+        });
+
+        $("#prependItemBtn").click(function() {
+            $("#itemList").prepend("<li>new item added at the beginning</li>");
+        });
+
+        $("#removeItemBtn").click(function() {
+            $("#itemList li:last").remove();
+        });
+
+        // Task 6
+        $("#changeImgBtn").click(function() {
+            $("#image").attr("src", "https://m.media-amazon.com/images/M/MV5BZTEzMWNiMTQtOGU5OC00Y2I1LThhZmUtNjI3MWQ4YzFkNWZhXkEyXkFqcGc@._V1_.jpg");
+            $("#image").attr("alt", "lincoln");
+        });
+
+        $("#changeLinkBtn").click(function() {
+            $("#link")
+                .attr("href", "https://du.astanait.edu.kz/login")
+                .text("Go to DU");
+        });
+
+        // Task 7
+        $("#nameInput").on("input", function() {
+            $("#displayName").text($(this).val());
+        });
+
+        $("#emailInput").on("input", function() {
+            $("#displayEmail").text($(this).val());
+        });
+    </script>
+</body>
+</html>
